@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sites</title>
+<style>
+  :root{
+    --google-blue:#1a73e8;
+    --muted:#5f6368;
+    --surface:#f8f9fa;
+    --card-bg:#ffffff;
+    --border:#e0e0e0;
+    --max-width:1100px;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: "Roboto", "Arial", sans-serif;
+    color:#202124;
+    background: #fff;
+  }
+
+  /* faint Bugatti background */
+  .bg {
+    position:fixed;
+    inset:0;
+    background-image: url('https://media.ed.edmunds-media.com/bugatti/chiron/2024/fe/2024_bugatti_chiron_f34_fe_110424_1600.jpg');
+    background-size:cover;
+    background-position:center;
+    opacity:0.07;
+    z-index:-1;
+    pointer-events:none;
+  }
+
+  /* top bar */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 20px;
+    border-bottom:1px solid var(--border);
+    background: linear-gradient(#ffffffcc,#ffffffcc);
+    position:sticky;
+    top:0;
+    backdrop-filter: blur(2px);
+    z-index:5;
+  }
+  .brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand .fake-google {
+    display:inline-block;
+    width:28px;
+    height:28px;
+    border-radius:4px;
+    background: linear-gradient(90deg,#4285F4 0%,#34A853 35%,#FBBC05 70%,#EA4335 100%);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+  }
+  .brand .title{
+    font-weight:600;
+    font-size:18px;
+    color:var(--google-blue);
+    letter-spacing:0.2px;
+  }
+
+  .top-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+
+  .search-top{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--surface);
+    padding:6px 10px;
+    border-radius:20px;
+    border:1px solid var(--border);
+    min-width:260px;
+  }
+  .search-top input{
+    border:0;
+    outline:0;
+    background:transparent;
+    font-size:14px;
+    color:var(--muted);
+    width:160px;
+  }
+
+  .btn {
+    padding:8px 12px;
+    border-radius:4px;
+    border:1px solid var(--border);
+    background:#fff;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .btn.secondary {
+    background:transparent;
+  }
+  .avatar{
+    width:34px;height:34px;border-radius:50%;
+    background: linear-gradient(135deg,#ccc,#aaa);
+    display:inline-block;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+
+  /* main content column */
+  .wrap{
+    max-width:var(--max-width);
+    margin:28px auto;
+    padding:0 20px 80px 20px;
+  }
+
+  .hero {
+    display:flex;
+    gap:24px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .hero-left{
+    max-width:720px;
+  }
+  .hero h1{
+    margin:0 0 8px 0;
+    font-size:32px;
+    letter-spacing: -0.3px;
+  }
+  .hero p{ margin:0; color:var(--muted); font-size:15px; }
+
+  /* create area */
+  .create-area{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-top:18px;
+  }
+
+  .create-btn {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--google-blue);
+    color:#fff;
+    border:none;
+    padding:10px 14px;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow: 0 2px 6px rgba(26,115,232,0.18);
+  }
+  .create-btn .plus {
+    background: rgba(255,255,255,0.18);
+    height:28px;width:28px;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;font-size:20px;
+  }
+  .small-note { color:var(--muted); font-size:13px; }
+
+  /* templates grid */
+  .grid {
+    margin-top:26px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;
+  }
+  .card {
+    background:var(--card-bg);
+    border-radius:10px;
+    border:1px solid var(--border);
+    padding:14px;
+    min-height:120px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    justify-content:space-between;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    cursor:pointer;
+  }
+  .card .thumb {
+    height:72px;
+    border-radius:6px;
+    background: linear-gradient(135deg,#eee,#ddd);
+  }
+  .card h4{ margin:0; font-size:15px; }
+  .card p{ margin:0; color:var(--muted); font-size:13px; }
+
+  /* make the + Blank card visually blue and prominent */
+  .blank {
+    background: linear-gradient(180deg,#eaf3ff,#d7eaff);
+    border: 1px solid rgba(26,115,232,0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:8px;
+  }
+  .blank .plus-icon {
+    width:56px;height:56px;border-radius:12px;
+    background:var(--google-blue);
+    color:white;
+    display:flex;align-items:center;justify-content:center;font-size:30px;
+    box-shadow: 0 6px 18px rgba(26,115,232,0.18);
+  }
+  .blank h4{ color:var(--google-blue); }
+  .blank p{ color:var(--muted); }
+
+  /* footer small */
+  .footer { margin-top:36px; color:var(--muted); font-size:13px; text-align:center; }
+
+  /* responsive tweaks */
+  @media (max-width:720px){
+    .search-top{ display:none; }
+    .hero { flex-direction:column; align-items:flex-start; gap:12px; margin-top:8px; }
+    .create-area{ flex-wrap:wrap; }
+    .hero h1{ font-size:24px; }
+  }
+
+  /* subtle hover */
+  .card:hover { transform: translateY(-4px); transition: transform .15s ease; }
+  .create-btn:active, .card:active { transform: translateY(0); transition: none; }
+
+  /* small helper for pointer so it feels interactive */
+  body, button, .card { cursor: default; }
+  .card, .create-btn { cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="topbar" role="banner">
+  <div class="brand">
+    <div class="fake-google" aria-hidden="true"></div>
+    <div class="title">Sites</div>
+  </div>
+
+  <div class="top-actions" role="navigation" aria-label="Top actions">
+    <div class="search-top" title="Search Sites">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:.7"><path d="M21 21l-4.35-4.35" stroke="#5f6368" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#5f6368" stroke-width="2"/></svg>
+      <input aria-label="Search Sites" placeholder="Search Sites" />
+    </div>
+
+    <button class="btn secondary" title="Help">Help</button>
+    <button class="btn secondary" title="Settings">Settings</button>
+    <div class="avatar" title="Account"></div>
+  </div>
+</header>
+
+<main class="wrap" role="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-left">
+      <h1 id="hero-title">Create and share webpages with Sites</h1>
+      <p>Make simple sites for class, clubs, events, or anything — drag in content and share with others.</p>
+
+      <div class="create-area">
+        <button class="create-btn" id="createBtn" aria-label="Create a new blank site">
+          <span class="plus">+</span>
+          <span style="font-weight:600;">Create</span>
+        </button>
+        <div class="small-note">Try templates or start with <strong>+ Blank</strong></div>
+      </div>
+    </div>
+
+    <div style="width:320px;text-align:right;">
+      <div style="background:#fff;border:1px solid var(--border);padding:12px;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,0.04)">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Start a new site</div>
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <div style="width:46px;height:38px;background:#f1f3f4;border-radius:6px;display:flex;align-items:center;justify-content:center">A</div>
+          <div style="width:46px;height:38px;background:#f1f3f4;border-radius:6px;display:flex;align-items:center;justify-content:center">B</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="templates" aria-label="Templates">
+    <h2 style="margin-top:28px;margin-bottom:8px">Templates</h2>
+    <div class="grid">
+      <!-- + Blank prominent card -->
+      <div class="card blank" id="blankCard" role="button" tabindex="0" aria-pressed="false">
+        <div class="plus-icon">+</div>
+        <h4>Blank</h4>
+        <p>Start from a clean slate.</p>
+      </div>
+
+      <!-- some example template cards -->
+      <div class="card" role="button" tabindex="0">
+        <div class="thumb" style="background-image:linear-gradient(180deg,#fbe9e7,#ffd7d1)"></div>
+        <div>
+          <h4>Classroom</h4>
+          <p>Perfect for lessons & class resources.</p>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="thumb" style="background-image:linear-gradient(180deg,#e8f5e9,#d7efda)"></div>
+        <div>
+          <h4>Portfolio</h4>
+          <p>Showcase projects and work samples.</p>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="thumb" style="background-image:linear-gradient(180deg,#e8eaf6,#dde3fb)"></div>
+        <div>
+          <h4>Event</h4>
+          <p>Make an event page with schedule and map.</p>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="thumb" style="background-image:linear-gradient(180deg,#fff7e6,#fff0cc)"></div>
+        <div>
+          <h4>Photo Album</h4>
+          <p>Share photos with a clean gallery layout.</p>
+        </div>
+      </div>
+
+      <div class="card" role="button" tabindex="0">
+        <div class="thumb" style="background-image:linear-gradient(180deg,#f3e5f5,#e6d8f2)"></div>
+        <div>
+          <h4>Club</h4>
+          <p>Info and sign-ups for clubs and teams.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">Made for Bunty • Triple-click anywhere to open the classroom.</div>
+  </section>
+</main>
+
+<script>
+/* triple-click secret redirect */
+let clickCount = 0;
+let timer;
+const SECRET_URL = 'https://sites.google.com/view/bunty-classroom/home';
+
+function resetClicks(){
+  clickCount = 0;
+  clearTimeout(timer);
+}
+
+document.addEventListener('click', () => {
+  clickCount++;
+  if (clickCount === 3) {
+    // open in new tab (works on https pages like GitHub Pages)
+    window.open(SECRET_URL, '_blank');
+    resetClicks();
+  } else {
+    clearTimeout(timer);
+    timer = setTimeout(resetClicks, 500);
+  }
+});
+
+/* also make buttons open the same link so it feels real */
+document.getElementById('createBtn').addEventListener('click', ()=> {
+  window.open(SECRET_URL, '_blank');
+});
+document.getElementById('blankCard').addEventListener('click', ()=> {
+  window.open(SECRET_URL, '_blank');
+});
+document.getElementById('blankCard').addEventListener('keypress', (e)=> {
+  if(e.key === 'Enter' || e.key === ' ') window.open(SECRET_URL, '_blank');
+});
+</script>
+
+</body>
+</html>
